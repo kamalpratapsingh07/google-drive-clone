@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { Folder, File, FolderOpen } from "lucide-react";
 
 function DirectoryView() {
   const BASE_URL = "http://localhost:4000";
@@ -104,14 +105,21 @@ function DirectoryView() {
     getDirectoryItems();
   }
 
-  return (
-    <>
+  {/* UI start from Here */}
+
+ return (
+    <div className="main-container">
+      <div className="image-container"></div>
+
+      <div className="file-manager">
+        
       <h1>My Files</h1>
-      <input type="file" onChange={uploadFile} />
+      <input type="file" onChange={uploadFile} className="file-select"/>
       <input
         type="text"
         onChange={(e) => setNewFilename(e.target.value)}
         value={newFilename}
+        placeholder="rename your file & folder"
       />
       <p>Progress: {progress}%</p>
       <form onSubmit={handleCreateDirectory}>
@@ -119,18 +127,25 @@ function DirectoryView() {
           type="text"
           onChange={(e) => setNewDirname(e.target.value)}
           value={newDirname}
+          placeholder="create new folder"
+          className="folder-input"
         />
         <button>Create Folder</button>
       </form>
+
       {directoriesList.map(({ name, id }) => (
-        <div key={id}>
-          {name} <Link to={`/directory/${id}`}>Open</Link>{" "}
-          <button onClick={() => renameFile(name)}>Rename</button>
-          <button onClick={() => saveDir(id)}>Save</button>
+      <div key={id}>
+          <div className="image-container"></div>
+
+          <Folder className="folder-icon"/>
+          {name} <Link className="folder-btn" to={`/directory/${id}`}>Open</Link>{" "}
+          <button className="folder-btn" onClick={() => renameFile(name)}>Rename</button>
+          <button className="folder-btn" onClick={() => saveDir(id)}>Save</button>
           <button
             onClick={() => {
               handleDeleteDir(id);
             }}
+            className="folder-btn"
           >
             Delete
           </button>
@@ -138,22 +153,25 @@ function DirectoryView() {
         </div>
       ))}
       {filesList.map(({ name, id }) => (
-        <div key={id}>
-          {name} <a href={`${BASE_URL}/file/${id}`}>Open</a>{" "}
-          <a href={`${BASE_URL}/file/${id}?action=download`}>Download</a>
-          <button onClick={() => renameFile(name)}>Rename</button>
-          <button onClick={() => saveFilename(id)}>Save</button>
+        <div key={id} className="file-item">
+          <File className="file-icon"/>
+          {name} <a className="file-open" href={`${BASE_URL}/file/${id}`}>Open</a>{" "}
+          <a className="file-download" href={`${BASE_URL}/file/${id}?action=download`}>Download</a>
+          <button onClick={() => renameFile(name)} className="file-button">Rename</button>
+          <button onClick={() => saveFilename(id)} className="file-button">Save</button>
           <button
             onClick={() => {
               handleDelete(id);
             }}
+            className="file-button"
           >
             Delete
           </button>
           <br />
         </div>
       ))}
-    </>
+      </div>
+    </div>
   );
 }
 
