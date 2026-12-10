@@ -1,20 +1,20 @@
 [
-    {
-        "id": "a965303d-2899-48f9-902b-bd1992d06778",
-        "name": "root",
-        "parentDirId": null,
-        "files": [
-            "b1eacac2-79e1-4313-8eff-506a716bbcf2"
-        ],
-        "directories": [
-            "93727eac-b386-42ed-b6cb-281bac404a89"
-        ]
-    },
-    {
-        "id": "93727eac-b386-42ed-b6cb-281bac404a89",
-        "name": "MyDirectory",
-        "parentDirId": "a965303d-2899-48f9-902b-bd1992d06778",
-        "files": [],
-        "directories": []
-    }
+  {
+    "id": "a965303d-2899-48f9-902b-bd1992d06778",
+    "name": "root",
+    "parentDirId": null,
+    "files": [
+      "b1eacac2-79e1-4313-8eff-506a716bbcf2"
+    ],
+    "directories": [
+      "946261b7-f7fc-4b84-b9bf-ce187fd8f091"
+    ]
+  },
+  {
+    "id": "946261b7-f7fc-4b84-b9bf-ce187fd8f091",
+    "name": "MyDirectory",
+    "parentDirId": "a965303d-2899-48f9-902b-bd1992d06778",
+    "files": [],
+    "directories": []
+  }
 ]
