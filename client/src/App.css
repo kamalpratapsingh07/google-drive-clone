@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+}
+
+.main-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.image-container {
+  width: 50%;
+  background-image: url("./images/girl.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.file-manager {
+    background-image: url("./images/Wallpaper.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 50%;
+    padding: 30px;
+    background-color: #f8fafc;
+}
