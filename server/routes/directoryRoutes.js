@@ -27,32 +27,23 @@ router.get(["/", "/:id"], async (req, res) => {
   try {
     const { id } = req.params;
 
-    const directoryData = id
-      ? directoriesData.find((directory) => directory.id === id)
-      : directoriesData[0];
+    const directoryData = id ? directoriesData.find((directory) => directory.id === id) : directoriesData[0];
 
     if (!directoryData) {
       return res.status(404).json({ message: "Directory not found!" });
     }
 
-    const files = directoryData.files
-      .map((fileId) =>
+    const files = directoryData.files.map((fileId) =>
         filesData.find((file) => file.id === fileId)
       )
       .filter(Boolean);
 
-    const directories = directoryData.directories
-      .map((dirId) =>
+    const directories = directoryData.directories.map((dirId) =>
         directoriesData.find((dir) => dir.id === dirId)
-      )
-      .filter(Boolean)
+      ).filter(Boolean)
       .map(({ id, name }) => ({ id, name }));
 
-    res.json({
-      ...directoryData,
-      files,
-      directories,
-    });
+    res.json({ ...directoryData, files, directories});
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -97,10 +88,8 @@ router.post(["/", "/:parentDirId"], async (req, res) => {
       JSON.stringify(directoriesData, null, 2)
     );
 
-    res.status(201).json({
-      message: "Directory Created!",
-      id,
-    });
+    res.status(201).json({ message: "Directory Created!", id});
+
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -141,89 +130,6 @@ router.patch("/:id", async (req, res) => {
   }
 });
 
-// Helper: Recursively delete directory and its contents
-async function deleteDirectoryContents(directoryId) {
-  const directoryIndex = directoriesData.findIndex(
-    (dir) => dir.id === directoryId
-  );
 
-  if (directoryIndex === -1) {
-    return;
-  }
-
-  const directoryData = directoriesData[directoryIndex];
-
-  // Delete nested directories first
-  for (const dirId of [...directoryData.directories]) {
-    await deleteDirectoryContents(dirId);
-  }
-
-  // Delete files from storage and database
-  for (const fileId of directoryData.files) {
-    const fileIndex = filesData.findIndex(
-      (file) => file.id === fileId
-    );
-
-    if (fileIndex !== -1) {
-      const fileData = filesData[fileIndex];
-
-      await rm(
-        path.join("./storage", `${fileId}${fileData.extension}`),
-        { force: true }
-      );
-
-      filesData.splice(fileIndex, 1);
-    }
-  }
-
-  // Remove directory from database
-  directoriesData.splice(directoryIndex, 1);
-}
-
-// DELETE: Delete directory
-router.delete("/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    const directoryData = directoriesData.find(
-      (dir) => dir.id === id
-    );
-
-    if (!directoryData) {
-      return res.status(404).json({
-        message: "Directory not found!",
-      });
-    }
-
-    // Prevent deletion of root directory
-    if (!directoryData.parentDirId) {
-      return res.status(400).json({
-        message: "Root directory cannot be deleted!",
-      });
-    }
-
-    const parentDir = directoriesData.find(
-      (dir) => dir.id === directoryData.parentDirId
-    );
-
-    await deleteDirectoryContents(id);
-
-    if (parentDir) {
-      parentDir.directories = parentDir.directories.filter(
-        (dirId) => dirId !== id
-      );
-    }
-
-    await saveDatabase();
-
-    res.json({ message: "Directory Deleted!" });
-  } catch (err) {
-    console.error(err);
-
-    res.status(500).json({
-      error: err.message,
-    });
-  }
-});
 
 export default router;
